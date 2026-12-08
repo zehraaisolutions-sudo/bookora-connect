@@ -30,6 +30,12 @@
  */
 
 @theme inline {
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Manrope", sans-serif;
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-cover-foreground: var(--cover-foreground);
+  --color-overlay: var(--overlay);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,26 +79,35 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --success: oklch(0.46 0.1 160);
+  --success-soft: oklch(0.96 0.025 160);
+  --cover-foreground: oklch(1 0 0);
+  --overlay: oklch(0.15 0.03 270 / 45%);
+  --cover-shade: linear-gradient(0deg, oklch(0.15 0.02 270 / 72%), transparent 85%);
+  --beauty-soft: oklch(0.96 0.03 350);
+  --beauty-ink: oklch(0.55 0.16 350);
+  --color-soft: oklch(0.95 0.04 75);
+  --color-ink: oklch(0.55 0.12 65);
+  --radius: 0.5rem;
+  --background: oklch(0.984 0.003 247.858);
+  --foreground: oklch(0.247 0.035 265);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.247 0.035 265);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
+  --primary: oklch(0.49 0.195 282);
   --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
+  --secondary: oklch(0.94 0.03 282);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.968 0.007 247.896);
   --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
+  --accent: oklch(0.956 0.024 282);
   --accent-foreground: oklch(0.208 0.042 265.755);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.929 0.013 255.508);
   --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --ring: oklch(0.49 0.195 282);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -154,3 +169,20 @@
     color: var(--color-foreground);
   }
 }
+
+@layer base { body { font-family: var(--font-sans); } button, input, textarea { font: inherit; } }
+.page-width { width: min(1140px, calc(100% - 64px)); margin-inline: auto; }
+.brand-mark { display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:var(--primary); color:var(--primary-foreground); }
+.salon-cover { height:260px; }
+.cover-shade { background:var(--cover-shade); }
+.booking-layout { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:48px; }
+.eyebrow { font-size:10px; font-weight:700; color:var(--muted-foreground); letter-spacing:0; }
+.service-icon { display:flex; align-items:center; justify-content:center; width:46px; height:46px; flex-shrink:0; border-radius:8px; color:var(--primary); background:var(--accent); margin-right:8px; }
+.beauty-icon { background:var(--beauty-soft); color:var(--beauty-ink); }
+.color-icon { background:var(--color-soft); color:var(--color-ink); }
+.field-label { display:block; font-size:13px; font-weight:500; }
+.field-label input { margin-top:8px; height:44px; background:var(--card); font-weight:400; }
+.service-option { transition: border-color 160ms, background-color 160ms; }
+@media(max-width:1000px) { .booking-layout { grid-template-columns:minmax(0,1fr) 280px; gap:24px; } .page-width { width:calc(100% - 40px); } }
+@media(max-width:760px) { .booking-layout { grid-template-columns:minmax(0,1fr); } .booking-layout aside { position:static; } .page-width { width:calc(100% - 32px); } .salon-cover { height:230px; } .service-icon { width:36px; height:40px; margin-right:2px; } }
+@media(prefers-reduced-motion:reduce) { *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; } }

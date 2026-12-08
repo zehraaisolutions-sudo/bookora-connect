@@ -15,3 +15,4 @@
 
 ## Domain requests
 - [ ] When the user sends a domain name, run the available connection flow and carry out the preceding requested work. Blocked until a domain name is provided.
+- [x] Reply in English, answer questions directly, and omit setup-message commentary.

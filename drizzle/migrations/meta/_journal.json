@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796740906825,
+      "tag": "0000_bookora_core_booking",
+      "breakpoints": true
+    }
+  ]
 }

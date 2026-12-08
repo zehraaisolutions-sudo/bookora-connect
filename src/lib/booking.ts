@@ -1,0 +1,8 @@
+import { z } from 'zod';
+export const bookingInput = z.object({ action: z.enum(['create','lookup','cancel','reschedule']), service: z.string().uuid().optional(), staff: z.string().uuid().optional(), start: z.string().datetime({offset:true}).optional(), name: z.string().max(100).default(''), email: z.string().email().max(254), phone: z.string().max(30).default(''), notes: z.string().max(2000).default(''), reference: z.string().max(24).default('') }).superRefine((v,ctx)=>{ if(v.action==='create' && (!v.service || !v.staff || !v.start || v.name.trim().length<2 || v.phone.trim().length<5)) ctx.addIssue({code:'custom',message:'Please complete your booking details.'}); if(v.action!=='create' && !/^[A-F0-9]{24}$/i.test(v.reference)) ctx.addIssue({code:'custom',message:'Enter your 24-character booking reference.'}); if(v.action==='reschedule' && !v.start) ctx.addIssue({code:'custom',message:'Choose a new time.'}); });
+export type BookingInput = z.input<typeof bookingInput>;
+export type Booking = { reference:string; service_id:string; staff_id:string; service:string; staff:string; starts_at:string; ends_at:string; customer_name:string; customer_email:string; price_cents:number; status:string };
+export const money = (cents:number) => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(cents/100);
+export const timeLabel = (date:string) => new Date(date).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'UTC'});
+export const dayLabel = (date:string) => new Date(date).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'});
+export function overlaps(start:number,end:number,otherStart:number,otherEnd:number) { return start<otherEnd && end>otherStart; }

@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Booking architecture
+- Public catalog reads use a publishable client; private appointment operations use narrowly scoped server capabilities so customer rows never enter public lists.
+- Appointment creation and rescheduling serialize by stylist in a database transaction and recheck availability, preventing concurrent overlapping bookings.
+- Booking management requires a high-entropy reference and matching email; ordinary staff or owner access must use authenticated role checks when introduced.
+- Keep reusable booking UI in components and client-safe validation separate from server-function wrappers to preserve server boundaries.
